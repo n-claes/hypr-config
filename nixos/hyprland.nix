@@ -40,6 +40,9 @@
     pavucontrol
     networkmanagerapplet
     nautilus
+
+    # Cursor theme
+    adwaita-icon-theme
   ];
 
   fonts.packages = with pkgs; [

@@ -1,0 +1,10 @@
+require("lua.env")
+require("lua.autostart")
+require("lua.input")
+require("lua.look")
+require("lua.animations")
+require("lua.layout")
+require("lua.keybinds")
+require("lua.rules")
+
+require("lua.hosts.nixos")

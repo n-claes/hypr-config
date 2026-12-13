@@ -7,7 +7,6 @@ set -gx EDITOR "code --wait"
 set -gx VISUAL "code --wait"
 
 if status is-interactive
-    # Cyan-white syntax colours to match the desktop
     set -g fish_color_command 00e5ff
     set -g fish_color_param e6fcff
     set -g fish_color_quote 9ff6ff
@@ -20,4 +19,3 @@ if status is-interactive
     set -g fish_pager_color_prefix 00e5ff
     set -g fish_pager_color_progress 6fa9b4
 end
-
