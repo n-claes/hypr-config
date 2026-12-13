@@ -1,0 +1,198 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 0,
+    "reload_style_on_change": true,
+
+    "modules-left":   ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock", "custom/notification"],
+    "modules-right":  [
+        "cpu", "custom/cputemp", "memory", "disk",
+        "network", "bluetooth", "backlight",
+        "pulseaudio#mic", "pulseaudio", "battery",
+        "tray", "custom/power"
+    ],
+
+    // ── Left ─────────────────────────────────────────────────────
+    "hyprland/workspaces": {
+        "all-outputs": false,
+        "format": "{name} {windows}",
+        "window-rewrite-default": "",
+        "window-rewrite-separator": " ",
+        "window-rewrite": {
+            "class<foot>":                    "",
+            "class<google-chrome>":           "",
+            "class<microsoft-edge>":          "󰇩",
+            "title<.*Microsoft Teams.*>":     "󰊻",
+            "title<.*Outlook.*>":             "󰴢",
+            "class<code|Code>":               "󰨞",
+            "class<org.gnome.Nautilus>":      "",
+            "class<firefox>":                 "",
+            "class<pavucontrol|org.pulseaudio.pavucontrol>": "󰕾",
+            "class<org.gnome.Evince|evince|org.gnome.Papers>": "",
+            "class<blueman-manager|.blueman-manager-wrapped>": "󰂯"
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "separate-outputs": true,
+        "rewrite": { "": "desktop" }
+    },
+
+    // ── Centre ───────────────────────────────────────────────────
+    "clock": {
+        "interval": 1,
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "on-scroll": 1,
+            "format": {
+                "months":   "<span color='#9ff6ff'><b>{}</b></span>",
+                "weekdays": "<span color='#6fa9b4'>{}</span>",
+                "weeks":    "<span color='#6fa9b4'>W{}</span>",
+                "days":     "<span color='#e6fcff'>{}</span>",
+                "today":    "<span color='#00e5ff'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down",
+            "on-click-right": "mode"
+        }
+    },
+
+    "custom/notification": {
+        "tooltip": true,
+        "tooltip-format": "Notifications — left-click: panel · right-click: Do Not Disturb",
+        "format": "{icon} {text}",
+        "format-icons": {
+            "notification":               "󱅫",
+            "none":                       "󰂚",
+            "dnd-notification":           "󰂛",
+            "dnd-none":                   "󰂛",
+            "inhibited-notification":     "󱅫",
+            "inhibited-none":             "󰂚",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none":         "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    // ── Right ────────────────────────────────────────────────────
+    "cpu": {
+        "interval": 3,
+        "format": " {usage}%",
+        "states": { "warning": 80, "critical": 95 },
+        "on-click": "foot -e top"
+    },
+
+    "custom/cputemp": {
+        "exec": "~/.config/hypr/scripts/cputemp.sh",
+        "return-type": "json",
+        "interval": 5
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": " {percentage}%",
+        "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+        "states": { "warning": 80, "critical": 92 }
+    },
+
+    "disk": {
+        "interval": 60,
+        "path": "/",
+        "format": "󰋊 {percentage_used}%",
+        "tooltip-format": "{path}: {used} / {total} ({free} free)",
+        "states": { "warning": 85, "critical": 95 }
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "󰤨 {signalStrength}%",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀 no IP",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid} · {ipaddr}\n {bandwidthDownBytes}  {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}\n {bandwidthDownBytes}  {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "{controller_alias}: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "brightnessctl -q set 5%+",
+        "on-scroll-down": "brightnessctl -q set 5%-"
+    },
+
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": "",
+        "tooltip-format": "Microphone: {source_desc}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-bluetooth": "󰂰 {volume}%",
+        "format-icons": {
+            "headphone": "",
+            "headset": "󰋎",
+            "default": ["", "", ""]
+        },
+        "tooltip-format": "{desc}",
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 20, "critical": 10 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "{timeTo} · {power:0.1f} W"
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/hypr/scripts/powermenu.sh"
+    }
+}

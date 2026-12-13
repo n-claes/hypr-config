@@ -1,0 +1,11 @@
+@define-color glass        rgba(6, 18, 24, 0.62);
+@define-color glass-strong rgba(6, 18, 24, 0.85);
+@define-color hairline     rgba(0, 229, 255, 0.35);
+@define-color accent       #00e5ff;
+@define-color accent-glow  rgba(0, 229, 255, 0.40);
+@define-color accent-fill  rgba(0, 229, 255, 0.14);
+@define-color bright       #9ff6ff;
+@define-color text         #e6fcff;
+@define-color dim          #6fa9b4;
+@define-color warn         #ffc857;
+@define-color crit         #ff4d5e;

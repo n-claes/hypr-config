@@ -1,0 +1,163 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: @glass-strong;
+    border: 1px solid @hairline;
+    border-radius: 10px;
+    color: @text;
+}
+
+/* Islands */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @glass;
+    border: 1px solid @hairline;
+    border-radius: 14px;
+    padding: 0 6px;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.12);
+}
+
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+    padding: 0 8px;
+    margin: 4px 0;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    color: @dim;
+    background: transparent;
+    padding: 0 8px;
+    margin: 4px 2px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: all 150ms ease;
+}
+
+#workspaces button:hover {
+    color: @bright;
+    background: @accent-fill;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: @accent;
+    background: @accent-fill;
+    border: 1px solid @hairline;
+    box-shadow: 0 0 8px @accent-glow;
+}
+
+#workspaces button.urgent {
+    color: @crit;
+    border: 1px solid @crit;
+}
+
+#window {
+    color: @bright;
+    font-weight: 500;
+}
+
+window#waybar.empty #window {
+    color: @dim;
+}
+
+/* Centre */
+#clock {
+    color: @accent;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px @accent-glow;
+}
+
+#custom-notification {
+    color: @bright;
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+    color: @accent;
+    text-shadow: 0 0 6px @accent-glow;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+    color: @dim;
+}
+
+/* hardware */
+#cpu, #custom-cputemp, #memory, #disk,
+#network, #bluetooth, #backlight,
+#pulseaudio, #battery {
+    color: @text;
+}
+
+#cpu, #custom-cputemp, #memory, #disk {
+    color: @bright;
+}
+
+#network.disconnected,
+#bluetooth.disabled, #bluetooth.off,
+#pulseaudio.muted {
+    color: @dim;
+}
+
+#pulseaudio.mic.source-muted {
+    color: @crit;
+}
+
+/* Status colours */
+#cpu.warning, #memory.warning, #disk.warning,
+#custom-cputemp.warning, #battery.warning:not(.charging) {
+    color: @warn;
+}
+
+#cpu.critical, #memory.critical, #disk.critical,
+#custom-cputemp.critical, #battery.critical:not(.charging) {
+    color: @crit;
+    text-shadow: 0 0 6px rgba(255, 77, 94, 0.6);
+}
+
+#battery.charging, #battery.plugged {
+    color: @accent;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .needs-attention {
+    background: @accent-fill;
+    border-radius: 8px;
+}
+
+#custom-power {
+    color: @accent;
+    padding: 0 10px 0 8px;
+}
+
+#custom-power:hover {
+    color: @text;
+    text-shadow: 0 0 8px @accent-glow;
+}

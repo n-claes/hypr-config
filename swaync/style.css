@@ -1,0 +1,190 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+/* Popups */
+.notification-row {
+    outline: none;
+    background: transparent;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+    background: transparent;
+}
+
+.notification {
+    background: @glass-strong;
+    border: 1px solid @hairline;
+    border-radius: 14px;
+    margin: 6px 8px;
+    padding: 0;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+
+.notification.critical {
+    border: 1px solid @crit;
+    box-shadow: 0 0 12px rgba(255, 77, 94, 0.35);
+}
+
+.notification-content {
+    background: transparent;
+    padding: 10px;
+    border-radius: 14px;
+}
+
+.notification-default-action {
+    background: transparent;
+    border-radius: 14px;
+}
+
+.notification-default-action:hover {
+    background: @accent-fill;
+}
+
+.summary {
+    color: @text;
+    font-weight: 700;
+}
+
+.time {
+    color: @dim;
+    font-size: 11px;
+}
+
+.body {
+    color: @bright;
+}
+
+.close-button {
+    background: @accent-fill;
+    color: @accent;
+    border-radius: 100%;
+    margin: 8px;
+    min-width: 22px;
+    min-height: 22px;
+}
+
+.close-button:hover {
+    background: @accent;
+    color: #061218;
+}
+
+.notification-action {
+    background: @accent-fill;
+    color: @text;
+    border: 1px solid @hairline;
+    border-radius: 10px;
+    margin: 4px;
+}
+
+.notification-action:hover {
+    background: @accent;
+    color: #061218;
+}
+
+/* Progress bar */
+progressbar trough {
+    background: rgba(0, 229, 255, 0.12);
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+progressbar progress {
+    background: @accent;
+    border-radius: 6px;
+    min-height: 6px;
+    box-shadow: 0 0 6px @accent-glow;
+}
+
+/* Control center */
+.control-center {
+    background: @glass;
+    border: 1px solid @hairline;
+    border-radius: 18px;
+    padding: 8px;
+    color: @text;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.12);
+}
+
+.control-center-list,
+.control-center-list-placeholder {
+    background: transparent;
+    color: @dim;
+}
+
+.widget-title {
+    color: @accent;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 8px 10px;
+}
+
+.widget-title > button {
+    background: @accent-fill;
+    color: @text;
+    border: 1px solid @hairline;
+    border-radius: 10px;
+    padding: 2px 12px;
+}
+
+.widget-title > button:hover {
+    background: @accent;
+    color: #061218;
+}
+
+.widget-dnd {
+    color: @bright;
+    margin: 6px 10px;
+}
+
+.widget-dnd > switch {
+    background: rgba(0, 229, 255, 0.12);
+    border: 1px solid @hairline;
+    border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+    background: @accent;
+}
+
+.widget-dnd > switch slider {
+    background: @text;
+    border-radius: 10px;
+}
+
+.widget-volume {
+    background: @accent-fill;
+    border-radius: 12px;
+    margin: 6px 10px;
+    padding: 6px 10px;
+    color: @accent;
+}
+
+.widget-volume trough highlight,
+.widget-volume trough progress {
+    background: @accent;
+}
+
+.widget-mpris {
+    margin: 6px 10px;
+}
+
+.widget-mpris-player {
+    background: @accent-fill;
+    border: 1px solid @hairline;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.widget-mpris-title {
+    color: @text;
+    font-weight: 700;
+}
+
+.widget-mpris-subtitle {
+    color: @dim;
+}
